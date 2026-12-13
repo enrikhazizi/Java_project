@@ -2,7 +2,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** A student who holds their own listings. */
 public class User {
     private final String name;
     private final List<Listing> listings = new ArrayList<>();
@@ -22,7 +21,6 @@ public class User {
         listings.add(listing);
     }
 
-    /** Read-only view so only the User can change its own list. */
     public List<Listing> getListings() {
         return Collections.unmodifiableList(listings);
     }

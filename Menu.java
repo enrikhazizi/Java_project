@@ -3,10 +3,6 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Console menu. It only reads input, calls Marketplace, and prints results.
- * It contains no business rules.
- */
 public class Menu {
     private final Marketplace marketplace = new Marketplace();
     private final Scanner in = new Scanner(System.in);
@@ -25,14 +21,29 @@ public class Menu {
             String choice = ask("Choose: ");
             try {
                 switch (choice) {
-                    case "1": postListing();   break;
-                    case "2": browse();        break;
-                    case "3": makeOffer();     break;
-                    case "4": acceptOffer();   break;
-                    case "5": myStuff();       break;
-                    case "6": login();         break;
-                    case "0": running = false; break;
-                    default:  System.out.println("Please choose a number from the menu.");
+                    case "1":
+                        postListing();
+                        break;
+                    case "2":
+                        browse();
+                        break;
+                    case "3":
+                        makeOffer();
+                        break;
+                    case "4":
+                        acceptOffer();
+                        break;
+                    case "5":
+                        myStuff();
+                        break;
+                    case "6":
+                        login();
+                        break;
+                    case "0":
+                        running = false;
+                        break;
+                    default:
+                        System.out.println("Please choose a number from the menu.");
                 }
             } catch (IllegalArgumentException | IllegalStateException e) {
                 System.out.println("Error: " + e.getMessage());
@@ -62,8 +73,6 @@ public class Menu {
             }
         }
     }
-
-    // ---------- actions ----------
 
     private void postListing() {
         String type = askType();
@@ -152,8 +161,6 @@ public class Menu {
             System.out.println("      " + (i + 1) + ") " + offers.get(i));
         }
     }
-
-    // ---------- input helpers (reading only) ----------
 
     private String ask(String prompt) {
         System.out.print(prompt);

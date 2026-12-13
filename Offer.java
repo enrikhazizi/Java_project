@@ -1,5 +1,5 @@
-public class offer {
-    import java.util.Objects;
+
+import java.util.Objects;
 
 /** One buyer's offer on one listing. */
 public class Offer {
@@ -64,5 +64,4 @@ public class Offer {
         return Objects.hash(buyer, amount, status);
     }
 }
-    
-}
+
